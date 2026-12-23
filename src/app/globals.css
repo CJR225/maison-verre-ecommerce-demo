@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/*
+  Design system: quiet luxury retail.
+  Monochrome, square, hairline, image-led. Restraint is the brand:
+  the product photography carries the color, the UI stays out of the way.
+*/
+
+@theme inline {
+  --font-sans: var(--font-sans-ui);
+  --font-display: var(--font-display-serif);
+}
+
+@theme {
+  /* Color: near-black on white, warm stone surfaces behind product images. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #111111; /* primary text and solid buttons */
+  --color-muted: #6b6b6b; /* secondary text: prices, meta, captions */
+  --color-subtle: #9a9a9a; /* placeholder, disabled */
+  --color-line: #e3e3e3; /* hairline borders and dividers */
+  --color-surface: #f4f3f1; /* product image backdrop, panels */
+  --color-canvas: #ffffff; /* page background */
+  --color-sale: #a1130f; /* sale price and errors only, never decoration */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Square everything: no rounded corners anywhere by default. */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-full: 9999px; /* swatches and badges only */
+
+  /* Flat surfaces: hierarchy comes from space and lines, not shadow. */
+  --shadow-*: initial;
+  --shadow-overlay: 0 8px 32px rgb(0 0 0 / 0.08); /* drawers and menus only */
+
+  /* Small, tracked type scale. UI sits at 11-14px; display sizes jump hard. */
+  --text-*: initial;
+  --text-2xs: 0.6875rem; /* 11px: eyebrows, badges, legal */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem; /* 12px: nav, buttons, labels */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem; /* 13px: product names, prices, body UI */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.9375rem; /* 15px: long-form body */
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 3.5rem;
+  --text-3xl--line-height: 1;
+  --text-4xl: 5.5rem;
+  --text-4xl--line-height: 0.95;
+
+  --tracking-label: 0.12em; /* uppercase labels, nav, buttons */
+  --tracking-display: -0.02em; /* large serif headlines */
+
+  /* Layout */
+  --spacing-gutter: 1rem; /* page side padding, mobile */
+  --spacing-gutter-lg: 2.5rem; /* page side padding, desktop */
+  --spacing-header: 3.5rem; /* header height, mobile */
+  --spacing-header-lg: 4.5rem; /* header height, desktop */
+  --container-page: 120rem; /* 1920px: wide, image-led pages */
+  --container-prose: 40rem; /* product copy, policies */
+
+  --ease-luxe: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+  }
+
+  hr {
+    border-color: var(--color-line);
+  }
+
+  img {
+    background: var(--color-surface); /* placeholder tone while loading */
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+}
+
+/* Page frame: full-bleed with fixed side gutters. */
+@utility page-x {
+  padding-inline: var(--spacing-gutter);
+  @variant lg {
+    padding-inline: var(--spacing-gutter-lg);
+  }
+}
+
+/* Small uppercase tracked label: nav links, eyebrows, filters, buttons. */
+@utility label {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+/* Product grid: 2 up on mobile, 3 on tablet, 4 on desktop, near-touching tiles. */
+@utility product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2px;
+  row-gap: 2.5rem;
+  @variant md {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @variant lg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Portrait product image on a stone backdrop. */
+@utility product-media {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+/* Buttons: square, full-height tap target, uppercase tracked label. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 2rem;
+  border: 1px solid var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  transition:
+    background-color 200ms var(--ease-luxe),
+    color 200ms var(--ease-luxe);
+  &:disabled {
+    border-color: var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-subtle);
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-ink);
+  color: var(--color-white);
+  &:hover:not(:disabled) {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+}
+
+@utility btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+}
+
+/* Inline text link: hairline underline that tightens on hover. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 200ms var(--ease-luxe);
+  &:hover {
+    text-underline-offset: 0.15em;
+  }
+}
+
+/* Inputs: underline-only fields, no box. */
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  font-size: var(--text-base);
+  transition: border-color 200ms var(--ease-luxe);
+  &::placeholder {
+    color: var(--color-subtle);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}

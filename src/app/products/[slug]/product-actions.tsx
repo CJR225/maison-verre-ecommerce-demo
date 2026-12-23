@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { addToBag, setSaved } from "./actions";
+import { addToBag, setSaved } from "@/app/actions";
 
 export function ProductActions({
   productId,

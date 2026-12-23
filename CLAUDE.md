@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Early ecommerce storefront: Next.js 16 (App Router, `src/`, Turbopack), TypeScript, Tailwind 4, Better Auth, Drizzle ORM, Neon Postgres. Products, categories, stock, guest bag items and saved items live in Postgres. Product pages can add to the bag and save for later, but there is no `/bag` page yet. No orders, payments, auth UI or deployment config exist yet. The `/collections/*` and footer routes the pages link to don't exist yet. Product images are Unsplash URLs; other hosts must be allowed in `next.config.ts`.
+Early ecommerce storefront: Next.js 16 (App Router, `src/`, Turbopack), TypeScript, Tailwind 4, Better Auth, Drizzle ORM, Neon Postgres. Products, categories, stock, guest bag items and saved items live in Postgres. Product pages can add to the bag and save for later; `/bag` lists the bag with quantity and remove controls. Saved items have no page yet. No checkout, orders, payments, auth UI or deployment config exist yet. The `/collections/*` and footer routes the pages link to don't exist yet. Product images are Unsplash URLs; other hosts must be allowed in `next.config.ts`.
 
 ## Environment
 
@@ -21,7 +21,7 @@ Copy `.env.example` to `.env.local` (`.env*` is gitignored except `.env.example`
 
 - `src/db/index.ts` exports `db`: Drizzle over the Neon **HTTP** driver (`drizzle-orm/neon-http`), stateless per query, so no interactive transactions. Switch to the Neon WebSocket `Pool` driver if transactions are needed. `neon()` runs at import time, so a missing `DATABASE_URL` fails the build.
 - `src/db/schema.ts` is the single schema file used by both the `db` client and drizzle-kit.
-- `src/db/bag.ts` holds guest bag/saved queries; `src/lib/guest.ts` manages the anonymous `guest_id` cookie that keys them.
+- `src/db/bag.ts` holds guest bag/saved queries; `src/lib/guest.ts` manages the anonymous `guest_id` cookie that keys them; `src/app/actions.ts` holds the server actions that change them.
 - `src/db/catalog.ts` holds the storefront queries; `src/lib/catalog.ts` holds only brand/campaign copy and formatting.
 - `src/lib/auth.ts` is the Better Auth server instance using `drizzleAdapter(db, { provider: "pg" })`. `nextCookies()` must stay the last plugin so server actions can set cookies.
 - `src/app/api/auth/[...all]/route.ts` mounts Better Auth at `/api/auth/*`.

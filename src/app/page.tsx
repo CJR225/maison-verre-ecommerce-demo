@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getCategories, getNewArrivals, type Category, type Product } from "@/db/catalog";
-import { campaign, formatPrice, resort } from "@/lib/catalog";
+import { ProductCard } from "@/components/product-card";
+import { getCategories, getNewArrivals, type Category } from "@/db/catalog";
+import { campaign, resort } from "@/lib/catalog";
 
 // Bottom-up scrim so white type stays legible on any photograph.
 const scrim = "pointer-events-none absolute inset-0 bg-linear-to-t from-black/55 via-black/10 to-transparent";
@@ -129,27 +130,6 @@ function DepartmentTile({ category }: { category: Category }) {
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center pb-10 text-white lg:pb-14">
         <h2 className="text-2xl lg:text-3xl">{category.name}</h2>
         <span className="label link mt-4">Shop {category.name}</span>
-      </div>
-    </Link>
-  );
-}
-
-function ProductCard({ product }: { product: Product }) {
-  return (
-    <Link href={`/products/${product.slug}`} className="group block">
-      <div className="overflow-hidden bg-surface">
-        <Image
-          src={product.image}
-          alt={product.alt}
-          width={800}
-          height={1000}
-          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-          className="product-media transition-transform duration-700 ease-luxe group-hover:scale-[1.03]"
-        />
-      </div>
-      <div className="mt-3 px-3 lg:px-0">
-        <h3 className="font-sans text-sm tracking-normal">{product.name}</h3>
-        <p className="mt-0.5 text-muted">{formatPrice(product.priceCents)}</p>
       </div>
     </Link>
   );

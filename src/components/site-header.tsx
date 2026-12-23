@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/catalog";
 import { MobileMenu } from "./mobile-menu";
+import { SearchDialog } from "./search-dialog";
 
 const navLinks = [
   { href: "/collections/new-in", label: "New In" },
@@ -49,12 +50,7 @@ export function SiteHeader() {
         </Link>
 
         <div className="-mr-2 flex items-center justify-end">
-          <Link href="/search" aria-label="Search" className="flex size-10 items-center justify-center">
-            <svg {...icon}>
-              <circle cx="8.5" cy="8.5" r="5.5" />
-              <path d="M12.5 12.5L17 17" />
-            </svg>
-          </Link>
+          <SearchDialog />
           <Link href="/account" aria-label="Account" className="hidden size-10 items-center justify-center sm:flex">
             <svg {...icon}>
               <circle cx="10" cy="6.5" r="3.5" />

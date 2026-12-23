@@ -1,4 +1,4 @@
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, desc, eq, getTableColumns, sql } from "drizzle-orm";
 import { cacheLife } from "next/cache";
 import { db } from ".";
 import { categories, products } from "./schema";
@@ -14,11 +14,38 @@ export async function getCategories() {
   return db.select().from(categories);
 }
 
-export async function getNewArrivals() {
+export async function getNewArrivals(limit = 8) {
   "use cache";
   cacheLife("minutes");
   // id breaks ties between products inserted together.
-  return db.select().from(products).orderBy(desc(products.createdAt), asc(products.id)).limit(8);
+  return db.select().from(products).orderBy(desc(products.createdAt), asc(products.id)).limit(limit);
+}
+
+// shortcut: returns the whole category, paginate when one outgrows a single page.
+export async function getCategoryProducts(categoryId: number) {
+  "use cache";
+  cacheLife("minutes");
+  return db
+    .select()
+    .from(products)
+    .where(eq(products.categoryId, categoryId))
+    .orderBy(desc(products.createdAt), asc(products.id));
+}
+
+// Full-text, so "jackets" finds "jacket" and every word must match; name matches rank first.
+// shortcut: whole words only and no index, add a tsvector column with a GIN index when the catalog reaches thousands.
+export async function searchProducts(term: string) {
+  "use cache";
+  cacheLife("minutes");
+  const document = sql`(setweight(to_tsvector('english', ${products.name}), 'A') || to_tsvector('english', ${categories.name} || ' ' || ${products.description}))`;
+  const query = sql`websearch_to_tsquery('english', ${term})`;
+  return db
+    .select(getTableColumns(products))
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .where(sql`${document} @@ ${query}`)
+    .orderBy(desc(sql`ts_rank(${document}, ${query})`), desc(products.createdAt), asc(products.id))
+    .limit(24);
 }
 
 export async function getProduct(slug: string) {

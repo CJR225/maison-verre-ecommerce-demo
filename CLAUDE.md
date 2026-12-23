@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Early ecommerce storefront: Next.js 16 (App Router, `src/`, Turbopack), TypeScript, Tailwind 4, Better Auth, Drizzle ORM, Neon Postgres. Products, categories, stock, guest bag items and saved items live in Postgres. Product pages can add to the bag and save for later; `/bag` lists the bag with quantity and remove controls. Saved items have no page yet. Customers can sign up and sign in. No checkout, orders, payments or deployment config exist yet. The `/collections/*` and footer routes the pages link to don't exist yet. Product images are Unsplash URLs; other hosts must be allowed in `next.config.ts`.
+Early ecommerce storefront: Next.js 16 (App Router, `src/`, Turbopack), TypeScript, Tailwind 4, Better Auth, Drizzle ORM, Neon Postgres. Products, categories, stock, guest bag items and saved items live in Postgres. Product pages can add to the bag and save for later; `/bag` lists the bag with quantity and remove controls. Saved items have no page yet. Customers can sign up and sign in. No checkout, orders, payments or deployment config exist yet. `/collections/new-in` lists the 24 newest products and `/collections/[slug]` lists a category. The header's search popup (`src/components/search-dialog.tsx`) submits to `/search?q=`, a Postgres full-text search over product name, description and category. `/collections/resort` and the footer routes the pages link to don't exist yet. Product images are Unsplash URLs; other hosts must be allowed in `next.config.ts`.
 
 ## Environment
 

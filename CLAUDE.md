@@ -12,7 +12,7 @@ Early ecommerce storefront: Next.js 16 (App Router, `src/`, Turbopack), TypeScri
 
 Copy `.env.example` to `.env.local` (`.env*` is gitignored except `.env.example`):
 - `DATABASE_URL`: Neon connection string
-- `BETTER_AUTH_SECRET`: `openssl rand -base64 32`
+- `BETTER_AUTH_SECRET`: `openssl rand -base64 32`. `src/lib/auth-secret.ts` rejects anything weaker, so builds and `/api/auth/*` fail without it. Use a different value per environment, and don't set `BETTER_AUTH_SECRETS`.
 - `BETTER_AUTH_URL`: app base URL (`http://localhost:3000` locally)
 
 `drizzle.config.ts` loads `.env.local`, then `.env`, via dotenv; Next.js loads it itself at runtime.

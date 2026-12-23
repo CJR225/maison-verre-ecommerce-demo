@@ -26,7 +26,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="relative mx-auto grid h-header max-w-page grid-cols-[1fr_auto_1fr] items-center page-x lg:h-header-lg">
         <div className="flex items-center">
-          <MobileMenu links={navLinks} />
+          {/* The account icon is hidden on small screens. */}
+          <MobileMenu links={[...navLinks, { href: "/account", label: "Account" }]} />
           <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex gap-5 2xl:gap-7">
               {navLinks.map((link) => (
